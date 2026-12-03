@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, X, Loader2 } from "lucide-react";
+import { Check, Eye, EyeOff, X, Loader2 } from "lucide-react";
 import { emailRegex, nameRegex, passwordRules } from "@/validators/validation";
 
 const SignupPage = ({ handleuserSignup, isSignupLoading, setIsSignupLoading }) => {
@@ -7,6 +7,8 @@ const SignupPage = ({ handleuserSignup, isSignupLoading, setIsSignupLoading }) =
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showPasswordRules, setShowPasswordRules] = useState(false);
   const [errors, setErrors] = useState({});
 
@@ -129,25 +131,40 @@ const SignupPage = ({ handleuserSignup, isSignupLoading, setIsSignupLoading }) =
         >
           Password
         </label>
-        <input
-          type="password"
-          id="password"
-          value={password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-            clearFieldError("password");
-            clearFieldError("confirmPassword");
-          }}
-          onFocus={() => setShowPasswordRules(true)}
-          onBlur={() => setTimeout(() => setShowPasswordRules(false), 200)}
-          required
-          className={`w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:border-transparent transition-all ${
-            errors.password
-              ? "border-red-300 focus:ring-red-100"
-              : "border-gray-300 focus:ring-gray-900"
-          }`}
-          placeholder="••••••••"
-        />
+        <div className="relative">
+          <input
+            type={showPassword ? "text" : "password"}
+            id="password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              clearFieldError("password");
+              clearFieldError("confirmPassword");
+            }}
+            onFocus={() => setShowPasswordRules(true)}
+            onBlur={() => setTimeout(() => setShowPasswordRules(false), 200)}
+            required
+            className={`w-full px-3 py-2 pr-10 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:border-transparent transition-all ${
+              errors.password
+                ? "border-red-300 focus:ring-red-100"
+                : "border-gray-300 focus:ring-gray-900"
+            }`}
+            placeholder="••••••••"
+          />
+          <button
+            type="button"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => setShowPassword((current) => !current)}
+            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-gray-400 transition-colors hover:text-gray-700 focus:outline-none"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" />
+            ) : (
+              <Eye className="h-4 w-4" />
+            )}
+          </button>
+        </div>
         {errors.password && (
           <p className="text-xs text-red-600 mt-1 flex items-center">
             <X className="w-3 h-3 mr-1" />
@@ -189,22 +206,38 @@ const SignupPage = ({ handleuserSignup, isSignupLoading, setIsSignupLoading }) =
         >
           Confirm Password
         </label>
-        <input
-          type="password"
-          id="confirmPassword"
-          value={confirmPassword}
-          onChange={(e) => {
-            setConfirmPassword(e.target.value);
-            clearFieldError("confirmPassword");
-          }}
-          required
-          className={`w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:border-transparent transition-all ${
-            errors.confirmPassword
-              ? "border-red-300 focus:ring-red-100"
-              : "border-gray-300 focus:ring-gray-900"
-          }`}
-          placeholder="••••••••"
-        />
+        <div className="relative">
+          <input
+            type={showConfirmPassword ? "text" : "password"}
+            id="confirmPassword"
+            value={confirmPassword}
+            onChange={(e) => {
+              setConfirmPassword(e.target.value);
+              clearFieldError("confirmPassword");
+            }}
+            required
+            className={`w-full px-3 py-2 pr-10 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:border-transparent transition-all ${
+              errors.confirmPassword
+                ? "border-red-300 focus:ring-red-100"
+                : "border-gray-300 focus:ring-gray-900"
+            }`}
+            placeholder="••••••••"
+          />
+          <button
+            type="button"
+            onClick={() => setShowConfirmPassword((current) => !current)}
+            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-gray-400 transition-colors hover:text-gray-700 focus:outline-none"
+            aria-label={
+              showConfirmPassword ? "Hide confirm password" : "Show confirm password"
+            }
+          >
+            {showConfirmPassword ? (
+              <EyeOff className="h-4 w-4" />
+            ) : (
+              <Eye className="h-4 w-4" />
+            )}
+          </button>
+        </div>
         {errors.confirmPassword && (
           <p className="text-xs text-red-600 mt-1 flex items-center">
             <X className="w-3 h-3 mr-1" />
