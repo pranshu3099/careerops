@@ -3,6 +3,7 @@
 import { useCallback, useState, useEffect } from "react";
 import { X, Briefcase } from "lucide-react";
 import toast from "react-hot-toast";
+import ResumeFilePicker from "@/components/modals/resume-file-picker";
 import { createApplication, validateResumeFile } from "@/lib/applications";
 import { getCurrentUserId } from "@/lib/api";
 import { useApplications } from "@/context/applications-context";
@@ -302,21 +303,18 @@ export default function AddApplicationModal({ isOpen, onClose, onApplicationCrea
             </div>
 
             <div className="md:col-span-2">
-              <label htmlFor="application-resume" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <p className="mb-1.5 text-xs font-semibold text-slate-600">
                 Resume (optional)
-              </label>
-              <input
-                id="application-resume"
-                type="file"
-                accept="application/pdf,.pdf"
-                className={inputClass}
+              </p>
+              <ResumeFilePicker
+                fileName={resume?.name}
+                disabled={isSubmitting}
                 onChange={(event) => {
                   setResume(event.target.files?.[0] ?? null);
                   setErrors((previous) => ({ ...previous, resume: "" }));
                 }}
               />
-              <p className="mt-1 text-xs text-slate-500">PDF, up to 5 MB</p>
-              {errors.resume && <p className="mt-1 text-xs text-rose-500">{errors.resume}</p>}
+              {errors.resume && <p role="alert" className="mt-1 text-xs text-rose-500">{errors.resume}</p>}
             </div>
 
             {/* Notes */}

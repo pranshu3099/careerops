@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ResumeFilePicker from "@/components/modals/resume-file-picker";
 import { applicationResumeUrl, attachApplicationResume, validateResumeFile } from "@/lib/applications";
 
 export default function ApplicationResume({ applicationId, initialResume, onAttached }) {
@@ -41,19 +42,9 @@ export default function ApplicationResume({ applicationId, initialResume, onAtta
           </div>
         </>
       ) : (
-        <>
-          <p className="mt-1 text-sm text-slate-600">No resume attached</p>
-          <label className="mt-2 block text-xs font-medium text-slate-700">
-            {uploading ? "Uploading…" : "Attach a PDF (up to 5 MB)"}
-            <input
-              type="file"
-              accept="application/pdf,.pdf"
-              disabled={uploading}
-              onChange={handleUpload}
-              className="mt-1 block w-full text-sm"
-            />
-          </label>
-        </>
+        <div className="mt-2">
+          <ResumeFilePicker onChange={handleUpload} uploading={uploading} />
+        </div>
       )}
       {error && <p role="alert" className="mt-2 text-xs text-rose-600">{error}</p>}
     </section>

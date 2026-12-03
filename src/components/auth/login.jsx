@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, Mail } from "lucide-react";
 
 const LoginPage = ({ handleLogin, isLoginLoading, setIsLoginLoading }) => {
   const [email, setEmail] = useState("");
@@ -43,24 +43,30 @@ const LoginPage = ({ handleLogin, isLoginLoading, setIsLoginLoading }) => {
         >
           Email
         </label>
-        <input
-          type="email"
-          id="email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (errors.email) {
-              setErrors((current) => ({ ...current, email: "" }));
-            }
-          }}
-          required
-          className={`w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:border-transparent transition-all ${
-            errors.email
-              ? "border-red-300 focus:ring-red-100"
-              : "border-gray-300 focus:ring-gray-900"
-          }`}
-          placeholder="you@example.com"
-        />
+        <div className="relative">
+          <input
+            type="email"
+            id="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (errors.email) {
+                setErrors((current) => ({ ...current, email: "" }));
+              }
+            }}
+            required
+            className={`w-full px-3 py-2 pr-10 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:border-transparent transition-all ${
+              errors.email
+                ? "border-red-300 focus:ring-red-100"
+                : "border-gray-300 focus:ring-gray-900"
+            }`}
+            placeholder="you@example.com"
+          />
+          <Mail
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+          />
+        </div>
         {errors.email && (
           <p className="mt-1 text-xs text-red-500">{errors.email}</p>
         )}
