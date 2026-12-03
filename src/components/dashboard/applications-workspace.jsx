@@ -538,10 +538,12 @@ export default function ApplicationsWorkspace({ refreshKey = 0 }) {
                 location: viewTarget.location,
                 status: viewTarget.currentStatus || viewTarget.status,
                 appliedAt: viewTarget.appliedAt,
+                resume: viewTarget.resume,
               }
             : null
         }
         mode="view"
+        onResumeAttached={refetchApplications}
         onClose={closeViewModal}
         onStatusUpdated={handleRefreshAfterMutation}
       />
