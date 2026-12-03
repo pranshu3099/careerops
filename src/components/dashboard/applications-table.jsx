@@ -242,10 +242,12 @@ export default function ApplicationsTable({
                 location: viewTarget.location,
                 status: viewTarget.currentStatus,
                 appliedAt: viewTarget.appliedAt,
+                resume: viewTarget.resume,
               }
             : null
         }
         mode="view"
+        onResumeAttached={onStatusUpdated}
         onClose={() => {
           setViewTarget(null);
         }}
