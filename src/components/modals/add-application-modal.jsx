@@ -3,7 +3,7 @@
 import { useCallback, useState, useEffect } from "react";
 import { X, Briefcase } from "lucide-react";
 import toast from "react-hot-toast";
-import { createApplication } from "@/lib/applications";
+import { createApplication, validateResumeFile } from "@/lib/applications";
 import { getCurrentUserId } from "@/lib/api";
 import { useApplications } from "@/context/applications-context";
 
@@ -24,6 +24,7 @@ export default function AddApplicationModal({ isOpen, onClose, onApplicationCrea
   });
 
   const [errors, setErrors] = useState({});
+  const [resume, setResume] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -63,6 +64,7 @@ export default function AddApplicationModal({ isOpen, onClose, onApplicationCrea
         notes: "",
       });
       setErrors({});
+      setResume(null);
     }
   }, [isOpen]);
 
@@ -74,6 +76,8 @@ export default function AddApplicationModal({ isOpen, onClose, onApplicationCrea
 
   const validateForm = () => {
     const newErrors = {};
+    const resumeError = validateResumeFile(resume);
+    if (resumeError) newErrors.resume = resumeError;
     if (!formData.company.trim()) newErrors.company = "Required";
     if (!formData.role.trim()) newErrors.role = "Required";
     if (!formData.location.trim()) newErrors.location = "Required";
@@ -106,7 +110,7 @@ export default function AddApplicationModal({ isOpen, onClose, onApplicationCrea
         location: formData.location.trim(),
         hrName: formData.hrName.trim(),
         hrEmail: formData.hrEmail.trim(),
-      });
+      }, resume);
       await refetchApplications();
       await onApplicationCreated?.();
       toast.success("Application added successfully");
@@ -295,6 +299,24 @@ export default function AddApplicationModal({ isOpen, onClose, onApplicationCrea
               {errors.hrEmail && (
                 <p className="text-rose-500 text-xs mt-1">{errors.hrEmail}</p>
               )}
+            </div>
+
+            <div className="md:col-span-2">
+              <label htmlFor="application-resume" className="block text-xs font-semibold text-slate-600 mb-1.5">
+                Resume (optional)
+              </label>
+              <input
+                id="application-resume"
+                type="file"
+                accept="application/pdf,.pdf"
+                className={inputClass}
+                onChange={(event) => {
+                  setResume(event.target.files?.[0] ?? null);
+                  setErrors((previous) => ({ ...previous, resume: "" }));
+                }}
+              />
+              <p className="mt-1 text-xs text-slate-500">PDF, up to 5 MB</p>
+              {errors.resume && <p className="mt-1 text-xs text-rose-500">{errors.resume}</p>}
             </div>
 
             {/* Notes */}
