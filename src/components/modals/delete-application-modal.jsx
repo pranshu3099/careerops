@@ -84,7 +84,9 @@ export default function DeleteApplicationModal({
           </div>
 
           <p className="text-xs leading-relaxed text-slate-600">
-            Do you want to delete this application?
+            Deleting this application cancels its pending follow-ups and removes access
+            to any attached resume. If you add the application again, it will start
+            fresh with a new status and interview history.
           </p>
         </div>
 
