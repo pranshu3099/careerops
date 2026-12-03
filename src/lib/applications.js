@@ -14,22 +14,22 @@ const getResponseError = (payload, fallback) => {
   );
 };
 
-export const createApplication = async (applicationData) => {
+export const createApplication = async (applicationData, resume) => {
   const userId = applicationData?.userId;
 
   if (!userId) {
     throw new Error("Missing userId for create application request");
   }
 
+  const options = resume
+    ? { body: resumeForm(resume, applicationData), signal: AbortSignal.timeout(60_000) }
+    : {
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(applicationData),
+      };
   const response = await apiFetch(`${BACKEND_URL}/applications/create`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      ...applicationData,
-      userId,
-    }),
+    ...options,
   });
 
   const payload = await response.json().catch(() => null);
@@ -48,6 +48,36 @@ export const createApplication = async (applicationData) => {
       ...(payload?.data || {}),
     },
   };
+};
+
+const resumeForm = (file, fields = {}) => {
+  const form = new FormData();
+  for (const [name, value] of Object.entries(fields)) form.append(name, value);
+  form.append("resume", file);
+  return form;
+};
+
+export const applicationResumeUrl = (applicationId) =>
+  `${BACKEND_URL}/applications/${encodeURIComponent(applicationId)}/resume`;
+
+export const attachApplicationResume = async (applicationId, file) => {
+  const response = await apiFetch(applicationResumeUrl(applicationId), {
+    method: "POST",
+    body: resumeForm(file),
+    signal: AbortSignal.timeout(60_000),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(getResponseError(result, "Failed to attach resume"));
+  }
+  return result;
+};
+
+export const validateResumeFile = (file) => {
+  if (!file) return "";
+  if (file.type !== "application/pdf") return "Choose a PDF file";
+  if (file.size > 5 * 1024 * 1024) return "Resume must be 5 MB or smaller";
+  return "";
 };
 
 const fetchApplications = async () => {
