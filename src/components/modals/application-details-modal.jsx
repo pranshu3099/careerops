@@ -1,6 +1,7 @@
 "use client";
 
 import Badge from "@/components/dashboard/badge";
+import ApplicationResume from "@/components/modals/application-resume";
 import StatusTransitionMenu, { getNextStatuses } from "@/components/dashboard/statustransition";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -24,6 +25,7 @@ export default function ApplicationDetailsModal({
   mode = "view",
   onClose,
   onStatusUpdated,
+  onResumeAttached,
 }) {
   const [isMounted, setIsMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -159,6 +161,15 @@ export default function ApplicationDetailsModal({
               </p>
             </div>
           </div>
+
+          {Object.hasOwn(application, "resume") && (
+            <ApplicationResume
+              key={application.id}
+              applicationId={application.id}
+              initialResume={application.resume}
+              onAttached={onResumeAttached}
+            />
+          )}
 
           {hasFollowupDetails && (
             <div className="rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
